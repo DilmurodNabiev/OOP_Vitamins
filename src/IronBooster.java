@@ -8,4 +8,9 @@ public class IronBooster extends BoosterDecorator {
     protected String getExtraBenefit() {
         return "reduces tiredness";
     }
+
+    @Override
+    public boolean isAllowed() {
+        return !contains("Calcium");
+    }
 }
