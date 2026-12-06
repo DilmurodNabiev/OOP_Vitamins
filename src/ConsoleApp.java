@@ -1,9 +1,8 @@
 import java.util.List;
-import java.util.Scanner;
 
 public class ConsoleApp {
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final InputReader input = new InputReader();
     private final List<VitaminFactory> factories = List.of(
             new VitaminCFactory(),
             new VitaminD3Factory(),
@@ -23,7 +22,7 @@ public class ConsoleApp {
             System.out.println("2. Choose pack size");
             System.out.println("3. Undo last change");
             System.out.println("4. Checkout");
-            switch (readChoice(4)) {
+            switch (input.readChoice(4)) {
                 case 1 -> addBooster();
                 case 2 -> choosePackSize();
                 case 3 -> undo();
@@ -42,7 +41,7 @@ public class ConsoleApp {
         System.out.println("1. Vitamin C");
         System.out.println("2. Vitamin D3");
         System.out.println("3. Multivitamin");
-        int choice = readChoice(factories.size());
+        int choice = input.readChoice(factories.size());
         order = new Order(factories.get(choice - 1).orderVitamin());
         showOrder();
     }
@@ -57,7 +56,7 @@ public class ConsoleApp {
             System.out.printf("%d. %s (+$%.2f)%n", i + 1, options[i].getLabel(), extra);
         }
         System.out.println((options.length + 1) + ". Go back");
-        int choice = readChoice(options.length + 1);
+        int choice = input.readChoice(options.length + 1);
         if (choice == options.length + 1) {
             return;
         }
@@ -83,7 +82,7 @@ public class ConsoleApp {
         for (int i = 0; i < sizes.length; i++) {
             System.out.println((i + 1) + ". " + sizes[i].getLabel());
         }
-        PackSize size = sizes[readChoice(sizes.length) - 1];
+        PackSize size = sizes[input.readChoice(sizes.length) - 1];
         if (size == order.getPackSize()) {
             System.out.println("This pack size is already selected.");
             return;
@@ -112,25 +111,5 @@ public class ConsoleApp {
         System.out.println();
         System.out.println("Your order so far:");
         System.out.println(order.getSummary());
-    }
-
-    private int readChoice(int max) {
-        while (true) {
-            System.out.print("Enter a number from 1 to " + max + ": ");
-            if (!scanner.hasNextLine()) {
-                System.out.println();
-                System.out.println("No input received. Goodbye!");
-                System.exit(0);
-            }
-            String line = scanner.nextLine().trim();
-            try {
-                int choice = Integer.parseInt(line);
-                if (choice >= 1 && choice <= max) {
-                    return choice;
-                }
-            } catch (NumberFormatException ignored) {
-            }
-            System.out.println("Sorry, that is not a valid option. Please try again.");
-        }
     }
 }
