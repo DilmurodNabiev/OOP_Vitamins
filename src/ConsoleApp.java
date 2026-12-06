@@ -50,35 +50,29 @@ public class ConsoleApp {
     private void addBooster() {
         System.out.println();
         System.out.println("Please choose a booster:");
-        System.out.println("1. Zinc (+$2.50)");
-        System.out.println("2. Iron (+$3.00)");
-        System.out.println("3. Calcium (+$2.00)");
-        System.out.println("4. Go back");
-        int choice = readChoice(4);
-        if (choice == 4) {
-            return;
-        }
         Vitamin current = order.getVitamin();
-        String name = switch (choice) {
-            case 1 -> "Zinc";
-            case 2 -> "Iron";
-            default -> "Calcium";
-        };
-        if (current.contains(name)) {
-            System.out.println("Your order already contains " + name + ".");
+        BoosterOption[] options = BoosterOption.values();
+        for (int i = 0; i < options.length; i++) {
+            double extra = options[i].wrap(current).getPrice() - current.getPrice();
+            System.out.printf("%d. %s (+$%.2f)%n", i + 1, options[i].getLabel(), extra);
+        }
+        System.out.println((options.length + 1) + ". Go back");
+        int choice = readChoice(options.length + 1);
+        if (choice == options.length + 1) {
             return;
         }
-        BoosterDecorator booster = switch (choice) {
-            case 1 -> new ZincBooster(current);
-            case 2 -> new IronBooster(current);
-            default -> new CalciumBooster(current);
-        };
+        BoosterOption option = options[choice - 1];
+        if (current.contains(option.getLabel())) {
+            System.out.println("Your order already contains " + option.getLabel() + ".");
+            return;
+        }
+        BoosterDecorator booster = option.wrap(current);
         if (!booster.isAllowed()) {
             System.out.println("Sorry, Iron and Calcium cannot be combined because calcium reduces iron absorption.");
             return;
         }
         history.run(new AddBoosterCommand(order, booster));
-        System.out.println(name + " has been added to your order.");
+        System.out.println(option.getLabel() + " has been added to your order.");
         showOrder();
     }
 
