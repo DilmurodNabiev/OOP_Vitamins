@@ -1,0 +1,11 @@
+public class IronBooster extends BoosterDecorator {
+
+    public IronBooster(Vitamin wrapped) {
+        super(wrapped, "Iron", 3.00);
+    }
+
+    @Override
+    protected String getExtraBenefit() {
+        return "reduces tiredness";
+    }
+}
