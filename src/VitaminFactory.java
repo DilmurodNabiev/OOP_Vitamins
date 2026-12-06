@@ -6,5 +6,10 @@ public abstract class VitaminFactory {
         return vitamin;
     }
 
+    public String getMenuLabel() {
+        Vitamin sample = createVitamin();
+        return String.format("%s ($%.2f)", sample.getName(), sample.getPrice());
+    }
+
     protected abstract Vitamin createVitamin();
 }

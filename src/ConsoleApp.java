@@ -38,9 +38,9 @@ public class ConsoleApp {
     private void chooseVitamin() {
         System.out.println();
         System.out.println("Please choose a vitamin:");
-        System.out.println("1. Vitamin C");
-        System.out.println("2. Vitamin D3");
-        System.out.println("3. Multivitamin");
+        for (int i = 0; i < factories.size(); i++) {
+            System.out.println((i + 1) + ". " + factories.get(i).getMenuLabel());
+        }
         int choice = input.readChoice(factories.size());
         order = new Order(factories.get(choice - 1).orderVitamin());
         showOrder();
