@@ -20,7 +20,6 @@ public abstract class Vitamin {
         return name;
     }
 
-    // A plain vitamin has no boosters; decorators override this.
     public boolean contains(String booster) {
         return false;
     }
