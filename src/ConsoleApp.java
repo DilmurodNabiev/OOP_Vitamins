@@ -105,7 +105,27 @@ public class ConsoleApp {
         System.out.println();
         System.out.println("Here is your final order:");
         System.out.println(order.getSummary());
+        double total = order.getTotal();
+        Payment payment = null;
+        while (payment == null) {
+            System.out.println();
+            System.out.println("How would you like to pay?");
+            System.out.println("1. Card");
+            System.out.println("2. Cash");
+            Payment chosen;
+            if (input.readChoice(2) == 1) {
+                chosen = new CardPayment();
+            } else {
+                System.out.printf("Your total is $%.2f. How much cash are you giving?%n", total);
+                chosen = new CashPayment(input.readAmount());
+            }
+            if (chosen.pay(total)) {
+                payment = chosen;
+            }
+        }
+        System.out.println(payment.getPaidLine(total));
     }
+
 
     private void showOrder() {
         System.out.println();
