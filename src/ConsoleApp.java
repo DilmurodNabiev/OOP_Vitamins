@@ -105,6 +105,15 @@ public class ConsoleApp {
         System.out.println();
         System.out.println("Here is your final order:");
         System.out.println(order.getSummary());
+        System.out.println();
+        System.out.println("Would you like to place this order?");
+        System.out.println("1. Place the order");
+        System.out.println("2. Cancel the order");
+        if (input.readChoice(2) == 2) {
+            System.out.println("Your order has been cancelled. No payment was taken.");
+            return;
+        }
+
         double total = order.getTotal();
         Payment payment = null;
         while (payment == null) {
@@ -123,7 +132,8 @@ public class ConsoleApp {
                 payment = chosen;
             }
         }
-        System.out.println(payment.getPaidLine(total));
+        new Receipt(order, payment).print();
+        System.out.println("Your order has been placed successfully.");
     }
 
 
