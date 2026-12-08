@@ -1,3 +1,9 @@
+package command;
+
+import decorator.BoosterDecorator;
+import model.Order;
+import model.Vitamin;
+
 public class AddBoosterCommand implements Command {
 
     private final Order order;

@@ -1,3 +1,7 @@
+package decorator;
+
+import model.Vitamin;
+
 public abstract class BoosterDecorator extends Vitamin {
 
     private final Vitamin wrapped;

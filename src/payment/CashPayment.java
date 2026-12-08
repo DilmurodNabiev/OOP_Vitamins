@@ -1,3 +1,5 @@
+package payment;
+
 public class CashPayment extends Payment {
     private final double cashGiven;
     public CashPayment(double cashGiven) {

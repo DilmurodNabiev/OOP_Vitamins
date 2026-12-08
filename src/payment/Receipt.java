@@ -1,3 +1,7 @@
+package payment;
+
+import model.Order;
+
 import java.time.LocalDate;
 
 public class Receipt {

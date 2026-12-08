@@ -1,3 +1,7 @@
+package decorator;
+
+import model.Vitamin;
+
 public class ZincBooster extends BoosterDecorator {
 
     public ZincBooster(Vitamin wrapped) {

@@ -1,3 +1,5 @@
+package model;
+
 public class VitaminC extends Vitamin {
 
     public VitaminC() {

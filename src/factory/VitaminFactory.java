@@ -1,3 +1,7 @@
+package factory;
+
+import model.Vitamin;
+
 public abstract class VitaminFactory {
 
     public Vitamin orderVitamin() {

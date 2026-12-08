@@ -1,3 +1,7 @@
+package decorator;
+
+import model.Vitamin;
+
 import java.util.function.Function;
 
 public enum BoosterOption {

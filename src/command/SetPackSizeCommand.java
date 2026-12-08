@@ -1,3 +1,8 @@
+package command;
+
+import model.Order;
+import model.PackSize;
+
 public class SetPackSizeCommand implements Command {
 
     private final Order order;

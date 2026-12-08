@@ -1,3 +1,5 @@
+package model;
+
 public enum PackSize {
     SMALL("Small (30 capsules)", 1.0),
     MEDIUM("Medium (60 capsules)", 1.8),

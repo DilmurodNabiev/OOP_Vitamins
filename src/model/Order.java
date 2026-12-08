@@ -1,3 +1,5 @@
+package model;
+
 public class Order {
 
     private Vitamin vitamin;
