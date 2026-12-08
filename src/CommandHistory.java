@@ -17,4 +17,8 @@ public class CommandHistory {
         history.pop().undo();
         return true;
     }
+
+    public void clear() {
+        history.clear();
+    }
 }

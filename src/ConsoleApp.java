@@ -13,7 +13,16 @@ public class ConsoleApp {
 
     public void run() {
         System.out.println("Welcome to Solaris Vitamins!");
-        chooseVitamin();
+        boolean shopping = true;
+        while (shopping) {
+            chooseVitamin();
+            editOrder();
+            shopping = askAnotherOrder();
+        }
+        System.out.println("Thank you for visiting Solaris Vitamins. Goodbye!");
+    }
+
+    private void editOrder() {
         boolean ordering = true;
         while (ordering) {
             System.out.println();
@@ -32,10 +41,18 @@ public class ConsoleApp {
                 }
             }
         }
-        System.out.println("Thank you for visiting Solaris Vitamins. Goodbye!");
+    }
+
+    private boolean askAnotherOrder() {
+        System.out.println();
+        System.out.println("Would you like to place another order?");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        return input.readChoice(2) == 1;
     }
 
     private void chooseVitamin() {
+        history.clear();
         System.out.println();
         System.out.println("Please choose a vitamin:");
         for (int i = 0; i < factories.size(); i++) {
